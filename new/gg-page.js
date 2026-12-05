@@ -1,4 +1,4 @@
-/* GhostGames pre-rendered game pages (g/<id>/): premium side menu + login button, Play wiring.
+/* Game9K pre-rendered game pages (g/<id>/): premium side menu + login button, Play wiring.
    Play uses the shared GG.openGame() so embed / new tab / new-tab prompt / own-page games behave exactly
    like everywhere else; the Play link's href is only the no-JS fallback. */
 (function(){

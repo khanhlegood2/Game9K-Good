@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Builds vendor/fa/css/fa-subset.min.css: Font Awesome 6.4.0 core rules + only the icon classes that GhostGames
+/* Builds vendor/fa/css/fa-subset.min.css: Font Awesome 6.4.0 core rules + only the icon classes that Game9K
    actually references (scanned from every page/script and the icon fields in gg-data.js).
-   Re-run after adding new icons:  node ghostgames/tools/fa-subset.mjs  (build-pages.mjs runs it too). */
+   Re-run after adding new icons:  node new/tools/fa-subset.mjs  (build-pages.mjs runs it too). */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

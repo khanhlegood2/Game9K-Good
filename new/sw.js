@@ -1,5 +1,5 @@
-/* GhostGames app-shell service worker. Scope = this folder (start_url/scope come from where it is served,
-   so the same file works on Render /ghostgames/ and GitHub Pages /GhostGames/new/).
+/* Game9K app-shell service worker. Scope = this folder (start_url/scope come from where it is served,
+   so the same file works at the Vercel root and GitHub Pages /Game9K-Good/new/).
    Caches ONLY our own shell (pages, JS/CSS, manifest, icons) and covers. Never touches third-party game hosts,
    ROMs, the retro emulator page, or play/ (play/gta-v/ has its own isolation worker with a more specific scope). */
 const V='gg-shell-v54',CV='gg-covers-v50',SCOPE=self.registration.scope;

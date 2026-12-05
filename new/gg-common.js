@@ -1,4 +1,4 @@
-/* GhostGames shared runtime: storage (recent/favourites/plays), live status, player modal,
+/* Game9K shared runtime: storage (recent/favourites/plays), live status, player modal,
    card renderer, Discord button, suggest-a-game modal. Static only: localStorage/sessionStorage. */
 (function(){
 'use strict';
@@ -151,7 +151,7 @@ function helpHtml(g,live){var pcOnly=(g.devices||[]).indexOf('mobile')<0,st=g.st
  li('fa-computer-mouse','<b>Click inside the game</b> to give it keyboard and mouse focus. Press <b>Esc</b> to release the mouse.');
  li('fa-flag','<b>Still broken?</b> Report it and we\'ll take a look.<br><button type="button" class="mb" data-report="'+g.id+'"><i class="fa-solid fa-flag" aria-hidden="true"></i>Report a broken game</button>');
  li('fa-brands fa-discord','<b>Still stuck?</b> Ask in our Discord and we\'ll help.<br><a class="mb dcb" href="'+DISCORD+'" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i>Join our Discord for help</a>');
- return '<ul class="ggtr">'+L.join('').replace('fa-solid fa-brands','fa-brands')+'</ul><p class="ggkofi" style="margin:10px 0 0;font-size:12.5px;opacity:.85"><a href="https://ko-fi.com/ghostgamesapp" target="_blank" rel="noopener" style="color:#5fe3ff"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>&nbsp;Support GhostGames</a></p>'}
+ return '<ul class="ggtr">'+L.join('').replace('fa-solid fa-brands','fa-brands')+'</ul><p class="ggkofi" style="margin:10px 0 0;font-size:12.5px;opacity:.85"><a href="https://ko-fi.com/ghostgamesapp" target="_blank" rel="noopener" style="color:#5fe3ff"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>&nbsp;Support Game9K</a></p>'}
 function hideChip(){clearTimeout(chipT);var c=$('mChip');if(c)c.classList.remove('show')}
 function openHelp(){if(!cur)return;hideChip();$('mHelpB').innerHTML=helpHtml(cur,true);$('mHelpP').classList.add('open');$('mHelpX').focus()}
 function closeHelp(){$('mHelpP').classList.remove('open');$('mHelp').focus()}
@@ -211,9 +211,9 @@ function discord(){var gh=document.querySelector('.wa:not(.dc)');if(!gh||documen
  a.innerHTML='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>';
  gh.parentNode.insertBefore(a,gh)}
 
-/* ---- Suggest a game (Discord DM via the GhostGames bot; Discord server link as fallback) ---- */
+/* ---- Suggest a game (Discord DM via the Game9K bot; Discord server link as fallback) ---- */
 var DISCORD='https://discord.gg/PZnVDsYGsC',sg=null,sgLast=null;
-/* Discord DM via the GhostGames bot (Supabase Edge Function). No email address is shipped in the client. */
+/* Discord DM via the Game9K bot (Supabase Edge Function). No email address is shipped in the client. */
 var GGN='https://rswtambjckwmlagydsvf.supabase.co/functions/v1/gg-notify';
 function ggSend(nd){
  return fetch(GGN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(nd)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||j.ok!==true)throw 0;return j})})}
@@ -236,7 +236,7 @@ function openSuggest(){
   $('sgForm').addEventListener('submit',function(e){
    e.preventDefault();var bad=null;['sgName','sgUrl','sgEmail'].forEach(function(id){var el=$(id),v=el.value.trim();var ok=el.checkValidity()&&(id!=='sgUrl'||/^https?:\/\/\S+\.\S+/.test(v))&&(id!=='sgName'||v.length>0);el.closest('.f').classList.toggle('bad',!ok);if(!ok&&!bad)bad=el});
    if(bad){bad.focus();$('sgMsg').className='msg';$('sgMsg').textContent='Please fix the highlighted fields.';return}
-   var d={name:$('sgName').value.trim(),url:$('sgUrl').value.trim(),note:$('sgNote').value.trim(),email:$('sgEmail').value.trim(),_subject:'GhostGames suggestion',_honey:$('sgHoney').value,_template:'table',_captcha:'false'};
+   var d={name:$('sgName').value.trim(),url:$('sgUrl').value.trim(),note:$('sgNote').value.trim(),email:$('sgEmail').value.trim(),_subject:'Game9K suggestion',_honey:$('sgHoney').value,_template:'table',_captcha:'false'};
    var btn=$('sgSend');btn.disabled=true;$('sgMsg').className='msg';$('sgMsg').textContent='Sending…';
    ggSend({type:'suggest',name:d.name,url:d.url,note:d.note,email:d.email,page:location.href,_honey:d._honey})
    .then(function(){$('sgMsg').className='msg ok';$('sgMsg').textContent='Thanks! Your suggestion was sent.';$('sgForm').reset()})
@@ -322,7 +322,7 @@ function openReport(id){var g=BY[id];if(!g)return;rpG=g;
   $('rpClose').addEventListener('click',close);$('rpCancel').addEventListener('click',close);rp.addEventListener('click',function(e){if(e.target===rp)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rp.classList.contains('open')){e.stopImmediatePropagation();close()}},true);
   $('rpForm').addEventListener('submit',function(e){e.preventDefault();var g=rpG,di=devInfo();
-   var d={_subject:'GhostGames broken game report: '+g.title,game:g.title,game_id:g.id,game_url:absUrl(g.url),page:location.href,browser:di.browser+' on '+di.os,device:di.device,user_agent:di.ua,note:$('rpNote').value.trim()||'(none)',_honey:$('rpHoney').value,_template:'table',_captcha:'false'};
+   var d={_subject:'Game9K broken game report: '+g.title,game:g.title,game_id:g.id,game_url:absUrl(g.url),page:location.href,browser:di.browser+' on '+di.os,device:di.device,user_agent:di.ua,note:$('rpNote').value.trim()||'(none)',_honey:$('rpHoney').value,_template:'table',_captcha:'false'};
    var btn=$('rpSend');btn.disabled=true;$('rpMsg').className='msg';$('rpMsg').textContent='Sending…';
    var rn=$('rpNote').value.trim().slice(0,800);
    ggSend({type:'report',name:g.title,game_id:g.id,url:d.game_url,note:(rn||'(no details)')+'\n\n'+d.browser+' · '+d.device,page:d.page,_honey:d._honey})
@@ -344,7 +344,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
  getDock().insertBefore(w,getDock().firstChild);
  w.querySelector('.ggib').addEventListener('click',function(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.then(function(c){if(c&&c.outcome==='accepted')w.remove();deferredInstall=null})});
  w.querySelector('.ggix').addEventListener('click',function(){set('gg:noinstall',1);w.remove()})});
-window.addEventListener('appinstalled',function(){var w=document.getElementById('ggInst');if(w)w.remove();toast('GhostGames installed.')});
+window.addEventListener('appinstalled',function(){var w=document.getElementById('ggInst');if(w)w.remove();toast('Game9K installed.')});
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootGhostChat);else bootGhostChat();
 
@@ -450,18 +450,18 @@ document.addEventListener('click',function(e){
   openSearch();
 },true);
 
-/* ---- account button (premium nav avatar + side menu): logged in = My GhostGames panel, else log in ---- */
+/* ---- account button (premium nav avatar + side menu): logged in = My Game9K panel, else log in ---- */
 function authUser(){try{return window.GGAuth&&GGAuth.user&&GGAuth.user()||null}catch(e){return null}}
 function userMeta(u){var m=u&&u.user_metadata||{};return{name:(m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||m.user_name||(u&&u.email||'Player').split('@')[0],av:m.avatar_url||m.picture||''}}
 function accountClick(){if(window.GG&&GG.openProfile&&authUser()){GG.openProfile();return}if(window.GGAuth&&GGAuth.open)GGAuth.open();else{var b=document.querySelector('.ggli');if(b)b.click()}}
 function syncAccountUI(){var u=authUser(),ghost=BASE+'icons/icon-192.png',m=u?userMeta(u):null;
  var nav=$('navAv'),nb=$('navLogin'),img=$('ggSideAv'),txt=$('ggSideLoginTxt'),sub=$('ggSideLoginSub');
- if(nav&&nav.getAttribute('src')!==(m&&m.av||ghost)){nav.setAttribute('referrerpolicy','no-referrer');nav.src=m&&m.av||ghost}if(nb)nb.setAttribute('aria-label',m?'My GhostGames ('+m.name+')':'Log in');
- if(img&&img.getAttribute('src')!==(m&&m.av||ghost)){img.setAttribute('referrerpolicy','no-referrer');img.src=m&&m.av||ghost}if(txt)txt.textContent=m?m.name:'Log in';if(sub)sub.textContent=m?'My GhostGames · favourites, streak, log out':'Sync favourites across devices'}
+ if(nav&&nav.getAttribute('src')!==(m&&m.av||ghost)){nav.setAttribute('referrerpolicy','no-referrer');nav.src=m&&m.av||ghost}if(nb)nb.setAttribute('aria-label',m?'My Game9K ('+m.name+')':'Log in');
+ if(img&&img.getAttribute('src')!==(m&&m.av||ghost)){img.setAttribute('referrerpolicy','no-referrer');img.src=m&&m.av||ghost}if(txt)txt.textContent=m?m.name:'Log in';if(sub)sub.textContent=m?'My Game9K · favourites, streak, log out':'Sync favourites across devices'}
 document.addEventListener('gg:auth',syncAccountUI);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncAccountUI);else syncAccountUI();
 
-/* ---- My GhostGames: stats, streak and badges, computed client-side from local (and synced) data ---- */
+/* ---- My Game9K: stats, streak and badges, computed client-side from local (and synced) data ---- */
 function dnum(k){var p=k.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
 function stats(){var ds=days().slice();recent().forEach(function(r){var k=dayKey(r.t);if(ds.indexOf(k)<0)ds.push(k)});
  var n=ds.map(dnum).sort(function(a,b){return a-b}).filter(function(x,i,a){return i===0||x!==a[i-1]}),best=0,run=0,prev=null;
@@ -490,7 +490,7 @@ var pfCss='.ggpf{width:min(560px,calc(100% - 24px))!important;padding:22px 20px 
 function pfThumb(g,sub){return '<a class="pft" href="'+gpage(g)+'"><img src="'+sm(g)+'" alt="" width="84" height="112" loading="lazy" decoding="async" onerror="this.src=\''+g.cover+'\'"><b>'+esc(g.title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</a>'}
 function pfRender(){if(!pf)return;var u=authUser(),m=u?userMeta(u):null,s=stats(),ok=window.GGAuth&&GGAuth.tablesOk&&GGAuth.tablesOk();
  var F=favs().map(function(id){return BY[id]}),R=recent();
- $('pfBody').innerHTML='<div class="pfh"><img src="'+esc(m&&m.av||BASE+'icons/icon-192.png')+'" alt="" referrerpolicy="no-referrer"><div><h2 id="pfT">My GhostGames</h2><span>'+(m?esc(m.name):'Guest player')+'</span></div></div>'+
+ $('pfBody').innerHTML='<div class="pfh"><img src="'+esc(m&&m.av||BASE+'icons/icon-192.png')+'" alt="" referrerpolicy="no-referrer"><div><h2 id="pfT">My Game9K</h2><span>'+(m?esc(m.name):'Guest player')+'</span></div></div>'+
  '<div class="pfsync">'+(u?(ok===false?'<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Signed in, but account sync is unavailable right now. Everything is saved on this device.</span>':'<i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Signed in. Favourites, recently played and your streak sync across your devices.</span>'):
   '<i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Saved on this device. Log in to sync across devices.</span><button type="button" class="mb" data-pflogin><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Log in</button>')+'</div>'+
  '<div class="pfst"><div class="fire"><b>'+s.cur+'</b><span>Day streak'+(s.best>s.cur?' · best '+s.best:'')+'</span></div><div><b>'+s.tried+'</b><span>Games tried</span></div><div><b>'+s.favs+'</b><span>Favourites</span></div><div><b>'+s.days+'</b><span>Days played</span></div></div>'+

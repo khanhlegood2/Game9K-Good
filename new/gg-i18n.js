@@ -1,4 +1,4 @@
-/* Lightweight UI translations for the GhostGames landing page. Language choice is stored locally. */
+/* Lightweight UI translations for the Game9K landing page. Language choice is stored locally. */
 (function () {
   'use strict';
   var languages = [

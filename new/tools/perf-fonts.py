@@ -3,7 +3,7 @@
 metric-matched fallback face (PoppinsFB) so the font swap doesn't shift layout."""
 import re,os
 GG=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FF=open(os.path.join(GG,'vendor/fonts/fontface.tpl.css')).read()  # @font-face rules; __B__ = path to ghostgames/
+FF=open(os.path.join(GG,'vendor/fonts/fontface.tpl.css')).read()  # @font-face rules; __B__ = path to new/
 pages={'home/index.html':'../','games/index.html':'../','game/index.html':'../','retro/index.html':'../','privacy/index.html':'../','index.html':''}
 for f,b in pages.items():
     p=os.path.join(GG,f);s=open(p).read();o=s

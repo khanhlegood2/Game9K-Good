@@ -1,8 +1,8 @@
-/* GhostGames accounts: Supabase Auth (Discord; Google behind GG_CONFIG.GG_AUTH_GOOGLE) + sync of
+/* Game9K accounts: Supabase Auth (Discord; Google behind GG_CONFIG.GG_AUTH_GOOGLE) + sync of
    favourites / recently played / votes / play days (streak). Falls back to localStorage-only if the tables
    aren't there. Schema + RLS: tools/supabase-schema.sql (play_days is optional: without it the streak still
    works per device, plus days derived from synced recently-played timestamps). Logged-in game launches are also
-   recorded to play_events (insert-own-only) for the GhostGames Discord bot's /stats, ranks and leaderboards. */
+   recorded to play_events (insert-own-only) for the Game9K Discord bot's /stats, ranks and leaderboards. */
 (function(){
 var C=window.GG_CONFIG||{},GG=window.GG;if(!C.SUPABASE_URL||!GG)return;
 var sb=null,user=null,tablesOk=null,daysOk=null,evOk=null,lastMerge=0,els=[],modal,ready;
@@ -38,7 +38,7 @@ function ghostAv(){return (GG.BASE||'')+'icons/icon-192.png'}
 function render(){els.forEach(function(el){
  if(!user){el.classList.remove('open');el.innerHTML='<button type="button" class="lb ggli"><img class="av" alt="" src="'+esc(ghostAv())+'"><span>Log in</span></button>';return}
  var m=meta();el.innerHTML='<button type="button" class="lb ggme" aria-haspopup="menu" aria-expanded="false"><img class="av" alt="" src="'+esc(m.av||ghostAv())+'" referrerpolicy="no-referrer"><span class="un">'+esc(m.name)+'</span><i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:11px;opacity:.7"></i></button>'+
- '<div class="dd" role="menu"><button type="button" role="menuitem" data-profile><i class="fa-solid fa-ghost" aria-hidden="true"></i>My GhostGames</button><a role="menuitem" href="'+GG.BASE+'games/?fav=1"><i class="fa-solid fa-heart" aria-hidden="true"></i>My favourites</a><button type="button" role="menuitem" class="gglo"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Log out</button></div>'})}
+ '<div class="dd" role="menu"><button type="button" role="menuitem" data-profile><i class="fa-solid fa-ghost" aria-hidden="true"></i>My Game9K</button><a role="menuitem" href="'+GG.BASE+'games/?fav=1"><i class="fa-solid fa-heart" aria-hidden="true"></i>My favourites</a><button type="button" role="menuitem" class="gglo"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Log out</button></div>'})}
 function mount(){css();
  var fw=document.createElement('div');fw.className='ggfw';fw.innerHTML='<a class="ggkf" href="https://ko-fi.com/ghostgamesapp" target="_blank" rel="noopener"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span>Support</span></a>';document.body.appendChild(fw);var fx=document.createElement('div');fx.className='ggau fx';fw.appendChild(fx);els.push(fx);
  var nm=document.getElementById('navmenu');if(nm){var kw=document.createElement('div');kw.className='ggkm';kw.innerHTML='<a class="ggkf" href="https://ko-fi.com/ghostgamesapp" target="_blank" rel="noopener"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span>Support</span></a>';nm.appendChild(kw);var mn=document.createElement('div');mn.className='ggau mn';nm.appendChild(mn);els.push(mn)}
@@ -50,7 +50,7 @@ function mount(){css();
   els.forEach(function(el){if(!el.contains(t))el.classList.remove('open')})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(modal&&modal.classList.contains('open'))closeModal();els.forEach(function(el){el.classList.remove('open')})}})}
 function openModal(){if(!modal){modal=document.createElement('div');modal.className='ggam';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','ggamH');
- modal.innerHTML='<div class="bx"><button type="button" class="x" aria-label="Close">×</button><img class="ggam-ghost" src="'+esc(ghostAv())+'" alt=""><h2 id="ggamH">Log in to GhostGames</h2><p>Sync your favourites, recently played games and ratings across devices.</p>'+
+ modal.innerHTML='<div class="bx"><button type="button" class="x" aria-label="Close">×</button><img class="ggam-ghost" src="'+esc(ghostAv())+'" alt=""><h2 id="ggamH">Log in to Game9K</h2><p>Sync your favourites, recently played games and ratings across devices.</p>'+
  '<button type="button" class="pb pd" data-p="discord">'+DISCORD_SVG+'Continue with Discord</button>'+
  '<button type="button" class="pb pg" data-p="google"'+(C.GG_AUTH_GOOGLE===true?'':' hidden')+'>'+GOOGLE_SVG+'Continue with Google</button><div class="er" role="alert"></div></div>';
  document.body.appendChild(modal);
@@ -123,14 +123,14 @@ function hooks(){
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&user&&tablesOk!==false&&Date.now()-lastMerge>60000)merge()});
  document.addEventListener('gg:vote',function(e){var d=e.detail;if(!user||!tablesOk||!d)return;T('votes').upsert({user_id:user.id,game_id:d.id,dir:d.dir},{ignoreDuplicates:true}).then(function(){})})}
 /* OAuth error landing (?error=… or #error=…). GhostFlix shares this Supabase project, and Supabase falls back to the
-   site_url (GhostGames) when the OAuth state expired (bad_oauth_state, >5 min on Discord's consent screen), so offer
-   the way back to GhostFlix or a fresh GhostGames sign-in, then strip the error params. */
+   site_url (Game9K) when the OAuth state expired (bad_oauth_state, >5 min on Discord's consent screen), so offer
+   the way back to GhostFlix or a fresh Game9K sign-in, then strip the error params. */
 function oauthErr(){var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,'')),g=function(k){return q.get(k)||h.get(k)||''};
  var e=g('error'),c=g('error_code'),d=g('error_description');if(!e&&!c&&!d)return null;return{code:c||e,desc:d}}
 function timeoutCard(err){var to=/bad_oauth_state|state/i.test(err.code+' '+err.desc),w=document.createElement('div');w.className='ggto';w.setAttribute('role','dialog');w.setAttribute('aria-labelledby','ggtoH');
  w.innerHTML='<button class="x" type="button" aria-label="Close">\u00d7</button><h3 id="ggtoH">'+(to?'Sign-in timed out.':'Sign-in didn\u2019t finish.')+' Were you signing in to GhostFlix?</h3>'+
-  '<p>'+(to?'Discord took a little too long, so you ended up here on GhostGames.':'Something interrupted the Discord sign-in, so you ended up here on GhostGames.')+'</p>'+
-  '<a class="pb p1" href="https://ghostflix.uk/">Back to GhostFlix</a><button class="pb p2" type="button">'+DISCORD_SVG+'Try again on GhostGames</button>';
+  '<p>'+(to?'Discord took a little too long, so you ended up here on Game9K.':'Something interrupted the Discord sign-in, so you ended up here on Game9K.')+'</p>'+
+  '<a class="pb p1" href="https://ghostflix.uk/">Back to GhostFlix</a><button class="pb p2" type="button">'+DISCORD_SVG+'Try again on Game9K</button>';
  w.querySelector('.x').onclick=function(){w.remove()};
  w.querySelector('.p2').onclick=function(){w.remove();openModal();var b=modal&&modal.querySelector('.pd');if(b)b.click()};
  document.body.appendChild(w)}

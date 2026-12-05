@@ -1,6 +1,6 @@
--- GhostGames account sync schema (Supabase). Safe to re-run: everything is "if not exists" / "drop … if exists".
+-- Game9K account sync schema (Supabase). Safe to re-run: everything is "if not exists" / "drop … if exists".
 -- Run in Supabase Dashboard -> SQL editor. profiles / favourites / recent / votes already exist on the live project;
--- play_days and play_events (bottom) were applied on 2026-10-20 (with the GhostGames Discord bot stats work).
+-- play_days and play_events (bottom) were applied on 2026-10-20 (with the Game9K Discord bot stats work).
 create table if not exists public.profiles(
   id uuid primary key references auth.users(id) on delete cascade,
   username text, avatar_url text, updated_at timestamptz not null default now());
@@ -55,7 +55,7 @@ create trigger gg_on_auth_user_created after insert on auth.users
 
 -- ===================== NEW: play days (cross-device play streak) =====================
 -- One row per user per local calendar day on which they launched a game. Used for the
--- "My GhostGames" streak and 7-day-streak badge. Without this table the streak still works
+-- "My Game9K" streak and 7-day-streak badge. Without this table the streak still works
 -- per device (localStorage) plus days derived from the synced recently-played timestamps.
 create table if not exists public.play_days(
   user_id uuid not null references auth.users(id) on delete cascade default auth.uid(),

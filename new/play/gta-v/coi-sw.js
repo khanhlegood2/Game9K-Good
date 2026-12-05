@@ -1,5 +1,5 @@
-/* GhostGames: adds COOP/COEP to this folder's pages so the embedded GTA V port (which needs SharedArrayBuffer) is cross-origin isolated.
-   Scope is this folder only; the rest of GhostGames is unaffected. */
+/* Game9K: adds COOP/COEP to this folder's pages so the embedded GTA V port (which needs SharedArrayBuffer) is cross-origin isolated.
+   Scope is this folder only; the rest of Game9K is unaffected. */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

@@ -1,4 +1,4 @@
-/* GhostGames catalogue: single source of truth for /GhostGames/new/ pages */
+/* Game9K catalogue: single source of truth for the site's game pages */
 window.GG_GAMES=[
 {
 "id": "bo1-zombies",
@@ -1256,7 +1256,7 @@ window.GG_GAMES=[
 "controller": true,
 "devices": ["pc", "mobile"],
 "title": "Tobu Tobu Girl",
-"url": "/GhostGames/new/retro/?game=tobu-tobu-girl",
+"url": "/retro/?game=tobu-tobu-girl",
 "icon": "fa-cloud",
 "badge": "Game Boy",
 "color": "from-violet-600 to-indigo-950",
@@ -1303,7 +1303,7 @@ window.GG_GAMES=[
 "controller": true,
 "devices": ["pc", "mobile"],
 "title": "µCity",
-"url": "/GhostGames/new/retro/?game=ucity",
+"url": "/retro/?game=ucity",
 "icon": "fa-city",
 "badge": "Game Boy Color",
 "color": "from-emerald-600 to-slate-900",
@@ -1351,7 +1351,7 @@ window.GG_GAMES=[
 "controller": true,
 "devices": ["pc", "mobile"],
 "title": "Nova the Squirrel",
-"url": "/GhostGames/new/retro/?game=nova-the-squirrel",
+"url": "/retro/?game=nova-the-squirrel",
 "icon": "fa-paw",
 "badge": "NES",
 "color": "from-sky-600 to-indigo-950",
@@ -1397,7 +1397,7 @@ window.GG_GAMES=[
 "controller": true,
 "devices": ["pc", "mobile"],
 "title": "Retro Player (bring your own ROM)",
-"url": "/GhostGames/new/retro/",
+"url": "/retro/",
 "icon": "fa-gamepad",
 "badge": "Emulator",
 "color": "from-fuchsia-600 to-slate-900",
@@ -2092,12 +2092,12 @@ window.GG_GAMES=[
 ],
 "title": "GTA V (browser port)",
 "category": "Open World",
-"url": "/GhostGames/new/play/gta-v/",
+"url": "/play/gta-v/",
 "page": true,
 "icon": "fa-city",
 "badge": "Port",
 "color": "from-amber-600 to-stone-950",
-"description": "A WebAssembly port of Grand Theft Auto V running in the browser (now hosted on fiveplay.lol): Story Mode, or Sandbox free roam on the GTA V map with every weapon. Opens in GhostGames' own full-page player (the game needs a cross-origin-isolated page), with the site's own controls shown alongside.",
+"description": "A WebAssembly port of Grand Theft Auto V running in the browser (now hosted on fiveplay.lol): Story Mode, or Sandbox free roam on the GTA V map with every weapon. Opens in Game9K's own full-page player (the game needs a cross-origin-isolated page), with the site's own controls shown alongside.",
 "featured": true,
 "blurb": "GTA V in your browser. Weak PC? Low-graphics mode. Free roam? Sandbox mode.",
 "tags": [
@@ -2108,19 +2108,19 @@ window.GG_GAMES=[
 {
 "kick": "WEAK PC?",
 "label": "Play low-graphics mode",
-"url": "/GhostGames/new/play/gta-v/?mode=low",
+"url": "/play/gta-v/?mode=low",
 "icon": "fa-gauge-simple"
 },
 {
 "kick": "FREE ROAM?",
 "label": "Play sandbox mode",
-"url": "/GhostGames/new/play/gta-v/?mode=sandbox",
+"url": "/play/gta-v/?mode=sandbox",
 "icon": "fa-road"
 },
 {
 "kick": "NOT LOADING?",
 "label": "Try backup server",
-"url": "/GhostGames/new/play/gta-v/?src=backup",
+"url": "/play/gta-v/?src=backup",
 "icon": "fa-rotate-right"
 }
 ],

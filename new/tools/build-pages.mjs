@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-/* GhostGames static page builder.
+/* Game9K static page builder.
    Re-run whenever gg-data.js (or the premium header in home/index.html) changes:
-     node ghostgames/tools/build-pages.mjs
+     node new/tools/build-pages.mjs
    Generates:
-     ghostgames/g/<id>/index.html  one pre-rendered, SEO-friendly page per game (premium styling/top bar)
-     sitemap.xml + robots.txt      at the repo root (= https://ghostgames.app/), offline games excluded
+     new/g/<id>/index.html  one pre-rendered, SEO-friendly page per game (premium styling/top bar)
+     sitemap.xml + robots.txt      at the repo root (= https://game9k-good-new.vercel.app/), offline games excluded
    The premium header, side menu, footer and base CSS are copied out of home/index.html so the game pages
    always match the premium home. Play buttons use the normal GG.openGame() behaviour at runtime
    (embedded player / new tab / new-tab prompt / own page), with a plain link as the no-JS fallback. */
@@ -14,13 +14,13 @@ import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const GG = path.resolve(HERE, '..');            // ghostgames/
-const REPO = path.resolve(GG, '..');            // repo root, served at https://ghostgames.app/
-const ORIGIN = 'https://ghostgames.app';
-const SITE = ORIGIN + '/ghostgames/';
+const GG = path.resolve(HERE, '..');            // new/
+const REPO = path.resolve(GG, '..');            // repository root
+const ORIGIN = 'https://game9k-good-new.vercel.app';
+const SITE = ORIGIN + '/';
 /* self-hosted Poppins (+ metric-matched PoppinsFB fallback) and Font Awesome: no third-party render-blocking CSS */
 const FONTFACE = fs.readFileSync(path.join(GG, 'vendor/fonts/fontface.tpl.css'), 'utf8');
-/* Font Awesome subset (only icons GhostGames uses), inlined so the game pages have no render-blocking CSS request */
+/* Font Awesome subset (only icons Game9K uses), inlined so the game pages have no render-blocking CSS request */
 import {execFileSync} from 'node:child_process';
 execFileSync(process.execPath, [path.join(HERE, 'fa-subset.mjs')], {stdio: 'inherit'});
 const FACSS = fs.readFileSync(path.join(GG, 'vendor/fa/css/fa-subset.tpl.css'), 'utf8');
@@ -69,8 +69,8 @@ function howPlays(g) {
   if (off(g)) return 'Unavailable right now';
   if (g.external) return 'Opens in a new tab';
   if (g.newTabPrompt) return 'Plays best in its own tab';
-  if (g.page) return 'GhostGames full-page player';
-  return 'Embedded GhostGames player';
+  if (g.page) return 'Game9K full-page player';
+  return 'Embedded Game9K player';
 }
 function statusInfo(g) {
   if (off(g)) return {k: 'off', l: 'Down'};
@@ -143,10 +143,10 @@ kbd{display:inline-block;padding:5px 10px;border-radius:9px;border:1px solid rgb
 function page(g) {
   const st = statusInfo(g), isOff = off(g), canon = pageUrl(g);
   const shortTitle = g.title.replace(/\s*\(.*?\)\s*/g, ' ').trim();
-  const title = isOff ? `${g.title} is currently down | GhostGames` : `Play ${g.title} free in your browser | GhostGames`;
+  const title = isOff ? `${g.title} is currently down | Game9K` : `Play ${g.title} free in your browser | Game9K`;
   const desc = clip(isOff
-    ? `${g.title} on GhostGames is currently down. ${g.blurb || firstSentence(g.description)} Browse similar browser games that work right now.`
-    : `${g.blurb || ''} ${firstSentence(g.description)} Play ${shortTitle} free in your browser on GhostGames, no installs.`.replace(/\s+/g, ' ').trim(), 158);
+    ? `${g.title} on Game9K is currently down. ${g.blurb || firstSentence(g.description)} Browse similar browser games that work right now.`
+    : `${g.blurb || ''} ${firstSentence(g.description)} Play ${shortTitle} free in your browser on Game9K, no installs.`.replace(/\s+/g, ' ').trim(), 158);
   const plat = mobile(g) ? 'PC and mobile' : 'PC (keyboard and mouse)';
   const sim = similar(g);
   const BASE = '../../';
@@ -164,7 +164,7 @@ function page(g) {
     inLanguage: 'en'
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      {'@type': 'ListItem', position: 1, name: 'GhostGames', item: SITE + 'home/'},
+      {'@type': 'ListItem', position: 1, name: 'Game9K', item: SITE + 'home/'},
       {'@type': 'ListItem', position: 2, name: 'All games', item: SITE + 'games/'},
       {'@type': 'ListItem', position: 3, name: catLabel(g.category), item: SITE + 'games/?cat=' + encodeURIComponent(g.category)},
       {'@type': 'ListItem', position: 4, name: g.title, item: canon}]
@@ -179,12 +179,12 @@ function page(g) {
 <meta name="description" content="${esc(desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="${canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="GhostGames">
-<meta property="og:title" content="${esc(isOff ? g.title + ' (currently down) | GhostGames' : g.title + ' | Play free in your browser')}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Game9K">
+<meta property="og:title" content="${esc(isOff ? g.title + ' (currently down) | Game9K' : g.title + ' | Play free in your browser')}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${coverAbs(g)}"><meta property="og:image:width" content="384"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="${esc(g.title)} cover art">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(g.title)} | GhostGames"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${coverAbs(g)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(g.title)} | Game9K"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${coverAbs(g)}">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" sizes="192x192" href="${BASE}icons/icon-192.png"><link rel="manifest" href="${BASE}manifest.json"><link rel="apple-touch-icon" href="${BASE}icons/apple-touch-icon.png">
 <link rel="preload" as="image" href="${BASE}covers/${g.id}.webp"${imgSrcset ? ` imagesrcset="${BASE}covers/sm/${g.id}.webp 192w, ${BASE}covers/${g.id}.webp 384w" imagesizes="(max-width:700px) 220px, 340px"` : ''} fetchpriority="high">
@@ -252,7 +252,7 @@ ${urls.map(([u, p, c]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><cha
 `);
 fs.writeFileSync(path.join(REPO, 'robots.txt'), `User-agent: *
 Allow: /
-Disallow: /ghostgames/shots/
+Disallow: /shots/
 
 Sitemap: ${ORIGIN}/sitemap.xml
 `);

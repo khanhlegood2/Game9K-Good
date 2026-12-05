@@ -1,4 +1,4 @@
-/* GhostGames "online now" pill. Free, no account: Abacus counters bucketed per minute.
+/* Game9K "online now" pill. Free, no account: Abacus counters bucketed per minute.
    Each visitor (per browser profile, deduped across tabs via localStorage) hits the key for the current
    UTC minute once; we show max(current, previous minute). Approximates "visitors active in the last ~60-120 s".
    Counting runs for EVERY visitor; the pill itself is only displayed to the owner account (cosmetic, client-side). */
@@ -28,7 +28,7 @@ function css(){if(document.getElementById('ggOnCss'))return;var s=document.creat
  '@media (prefers-reduced-motion:reduce){.ggon i{animation:none}}';document.head.appendChild(s)}
 function mount(){css();el=document.getElementById('ggOnline');
  if(!el){el=document.createElement('div');el.id='ggOnline';el.className='fix';document.body.appendChild(el)}
- el.classList.add('ggon');el.setAttribute('role','status');el.setAttribute('title','Visitors on GhostGames in the last minute or so (approximate)');
+ el.classList.add('ggon');el.setAttribute('role','status');el.setAttribute('title','Visitors on Game9K in the last minute or so (approximate)');
  if(!el.innerHTML)el.innerHTML='<i aria-hidden="true"></i><span>… online</span>';gate()}
 function show(n){last=n;if(el)el.querySelector('span').textContent=(n<1?1:n)+' online'}
 function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}

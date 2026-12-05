@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="vi">
 <head>
 <script>
 /* Intro gate: returning visitors in this session skip straight to the premium home.
@@ -83,6 +83,10 @@ a{text-decoration:none;color:inherit}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:inset 0 1px 0 rgba(200,245,255,.6),inset 1px 0 0 rgba(170,225,255,.35),inset -1px 0 0 rgba(170,225,255,.35),0 6px 22px rgba(20,180,225,.55)}
 .nav .btn{position:absolute;left:530.7px;top:10.5px;width:125.5px;height:39.5px;border-radius:14px;font-size:14px;font-weight:500;letter-spacing:-.005em}
 .nav .btn span{margin-top:0}
+.lang-select-wrap{position:absolute;top:12px;left:calc(100% + 18px);z-index:450;display:flex;align-items:center}
+.lang-select{min-width:92px;height:38px;padding:0 30px 0 12px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(10,14,22,.78);color:#eafaff;font:500 13px Poppins,PoppinsFB,system-ui,sans-serif;cursor:pointer;outline:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lang-select:hover,.lang-select:focus-visible{border-color:rgba(95,227,255,.55);box-shadow:0 0 14px rgba(40,180,230,.16)}
+.lang-select option{background:#101722;color:#fff}
 .cta2{position:absolute;left:526px;top:349px;width:121px;height:54.5px;--hair:0 0 0 transparent;border-radius:13px;font-size:17px;font-weight:500;letter-spacing:-.01em;z-index:300}
 .cta2::before{display:none}
 .cta2 span{margin-top:0}
@@ -219,6 +223,8 @@ button.card:focus-visible{outline:2px solid rgba(120,225,255,.85);outline-offset
 .links a.xc{display:block}
 .links a.on{background:rgba(95,227,255,.10);color:#fff}
 .navmenu{max-height:calc(100vh - 90px);overflow:auto}
+.lang-select-wrap{position:static;margin-top:10px;width:100%}
+.lang-select{width:100%;height:44px;font-size:15px}
 .links a{font-size:15px;padding:11px 14px;border-radius:12px;color:rgba(255,255,255,.9);transition:background .2s,color .2s}
 .nav .btn{position:static;width:100%;height:46px;margin-top:10px;font-size:15px}
 .nav .btn span{margin-top:3px}
@@ -362,7 +368,8 @@ html.intro .nav,html.intro .mark,html.intro .wm,html.intro .home-ico,html.intro 
       <a class="home-ico" href="home/" aria-label="Premium home"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
       <div class="navmenu" id="navmenu">
         <div class="links" id="links"><a href="games/" data-cat="All">All</a><a href="games/?cat=Zombies" data-cat="Zombies">Zombies</a><a href="games/?cat=FPS" data-cat="FPS">FPS</a><a href="games/?cat=Open%20World" data-cat="Open World">Open World</a><a href="games/?cat=Classic%20Shooter" data-cat="Classic Shooter">Classics</a><a href="games/?cat=Sports" data-cat="Sports" class="xc">Sports</a><a href="games/?cat=Skill" data-cat="Skill" class="xc">Skill</a><a href="games/?cat=RPG" data-cat="RPG" class="xc">RPG</a><a href="games/?cat=Strategy" data-cat="Strategy" class="xc">Strategy</a><a href="games/?cat=Arcade" data-cat="Arcade" class="xc">Arcade</a><a href="games/?cat=Retro" data-cat="Retro" class="xc">Retro</a><a href="retro/" class="xc">Load your own ROM</a></div>
-        <a class="btn" href="games/" id="navPlay"><span id="ctaLabel">Play now</span></a>
+        <a class="btn" href="games/" id="navPlay"><span id="ctaLabel">Chơi ngay</span></a>
+        <label class="lang-select-wrap" aria-label="Ngôn ngữ"><select class="lang-select" id="ggLanguage"></select></label>
       </div>
       <button type="button" class="burger" id="burger" aria-label="Opens menu" aria-expanded="false" aria-controls="navmenu"><span></span><span></span><span></span></button>
     </nav>
@@ -386,12 +393,13 @@ html.intro .nav,html.intro .mark,html.intro .wm,html.intro .home-ico,html.intro 
 </div>
 
 <script src="gg-data.js"></script>
-<script src="gg-common.js"></script><script src="gg-online.js" defer></script><script src="gg-config.js"></script><script src="gg-auth.js" defer></script>
+<script src="gg-common.js"></script><script src="gg-online.js" defer></script><script src="gg-config.js"></script><script src="gg-auth.js" defer></script><script src="gg-i18n.js"></script>
 <script>
 (function(){
 'use strict';
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(id){return document.getElementById(id)};
+var tx=function(key){return window.GG_I18N?window.GG_I18N.t(key):key};
 var canvas=$('canvas');
 
 /* starfield: one 1x1 div per layer, stars are a giant box-shadow list */
@@ -407,7 +415,7 @@ function creative(g,v,ix){v=v||0;
  var base='<div class="art"><i class="fa-solid '+g.icon+' fi"></i></div><img class="cov" alt="" '+GG.imgAttrs(g,'160px',(ix<5||ix>32)?'high':'eager')+' onerror="this.remove()"><div class="grade"></div><div class="vig"></div>';
  var cat='<div class="cat">'+esc(g.category)+'</div>',chip=g.badge?'<div class="chip">'+esc(g.badge)+'</div>':'';
  var bl=function(st){return '<div class="blurb" style="'+st+'">'+esc(g.blurb||g.description.split('.')[0])+'</div>'};
- var play='<div class="play" style="bottom:14px"><i class="fa-solid fa-play"></i>PLAY</div>';
+ var play='<div class="play" style="bottom:14px"><i class="fa-solid fa-play"></i>'+tx('play')+'</div>';
  switch(v%4){
  case 0: return base+'<div class="fill" style="background:linear-gradient(180deg,rgba(4,6,12,.55),rgba(4,6,12,0) 26%,rgba(4,6,12,0) 46%,rgba(4,6,12,.94) 80%)"></div>'+cat+chip+
   '<div class="ico" style="left:10px;bottom:104px">'+ic+'</div><div class="ttl t-big" style="bottom:54px;font-size:'+tsize(T,17,10.5)+'px">'+T+'</div>'+bl('bottom:30px')+play;
@@ -415,10 +423,10 @@ function creative(g,v,ix){v=v||0;
   '<div class="ttl t-serif" style="top:30px;font-size:'+tsize(T,15,10)+'px;color:#fff">'+T+'</div><div class="ico" style="right:10px;bottom:12px;font-size:16px">'+ic+'</div>'+bl('bottom:30px')+play;
  case 2: return base+'<div class="fill" style="background:linear-gradient(180deg,rgba(4,6,12,0) 40%,rgba(4,6,12,.7) 62%,rgba(4,6,12,.95) 82%)"></div>'+chip+
   '<div style="position:absolute;left:-6px;right:-6px;top:150px;height:12px;background:'+g.c1+';transform:rotate(-2.6deg);box-shadow:0 4px 12px rgba(0,0,0,.45)"></div><div style="position:absolute;left:0;right:0;top:151.5px;transform:rotate(-2.6deg);text-align:center;font-size:5.2px;font-weight:700;letter-spacing:.22em;color:#fff;text-transform:uppercase">'+esc(g.category)+'</div>'+
-  '<div class="ttl t-big" style="top:176px;font-size:'+tsize(T,18,11)+'px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)">'+T+'</div>'+bl('bottom:30px')+'<div style="position:absolute;left:10px;bottom:16px;font-size:4.4px;letter-spacing:.07em;color:rgba(255,255,255,.75)">PLAY FREE · IN BROWSER</div>';
+  '<div class="ttl t-big" style="top:176px;font-size:'+tsize(T,18,11)+'px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)">'+T+'</div>'+bl('bottom:30px')+'<div style="position:absolute;left:10px;bottom:16px;font-size:4.4px;letter-spacing:.07em;color:rgba(255,255,255,.75)">'+tx('freeBrowser')+'</div>';
  default: return base+'<div class="fill" style="background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 150px,#0d1117 186px)"></div>'+cat+chip+
   '<div class="ttl t-big" style="top:190px;font-size:'+tsize(T,14,9.5)+'px;color:#fff">'+T+'</div>'+bl('bottom:30px')+
-  '<div class="play" style="bottom:14px;background:'+g.c1+';color:#fff"><i class="fa-solid fa-play"></i>PLAY NOW</div>';
+  '<div class="play" style="bottom:14px;background:'+g.c1+';color:#fff"><i class="fa-solid fa-play"></i>'+tx('playNowCard')+'</div>';
  }
 }
 var CAT='All';
@@ -438,16 +446,17 @@ for(var i=0;i<N;i++){
  ring.appendChild(c);cards.push(c);
 }
 function fillRing(){var l=list();for(var i=0;i<N;i++){var g=l[i%l.length],c=cards[i];c._g=g;c.style.setProperty('--c1',g.c1);c.style.setProperty('--c2',g.c2);
- c.innerHTML=creative(g,(i+Math.floor(i/l.length))%4,i)+'<div class="edge"></div>';c.setAttribute('aria-label','Play '+g.title)}}
+ c.innerHTML=creative(g,(i+Math.floor(i/l.length))%4,i)+'<div class="edge"></div>';c.setAttribute('aria-label',tx('ariaPlay').replace('{title}',g.title))}}
 fillRing();
 
 /* Game of the day: deterministic from the UTC date (GG.gotd), refreshes itself at UTC midnight */
 function renderGotd(){var g=GG.gotd(),el=$('gotd');if(!g){if(el)el.remove();return}
  if(!el){el=document.createElement('button');el.type='button';el.id='gotd';el.className='gotd';el.addEventListener('click',function(){var x=GG.BY[this.getAttribute('data-id')];if(x)openGame(x)});GG.getDock().appendChild(el)}
- el.setAttribute('data-id',g.id);el.setAttribute('aria-label','Game of the day: '+g.title+'. Play now');el.style.setProperty('--c1',g.c1);el.style.setProperty('--c2',g.c2);
- el.innerHTML='<img alt="" '+GG.imgAttrs(g,'34px','eager')+' onerror="this.remove()"><span class="gt"><em><i class="fa-solid fa-star" aria-hidden="true"></i>Game of the day</em><b>'+esc(g.title)+'</b></span><span class="gp"><i class="fa-solid fa-play" aria-hidden="true"></i></span>';
+ el.setAttribute('data-id',g.id);el.setAttribute('aria-label',tx('gameOfDayAria').replace('{title}',g.title));el.style.setProperty('--c1',g.c1);el.style.setProperty('--c2',g.c2);
+ el.innerHTML='<img alt="" '+GG.imgAttrs(g,'34px','eager')+' onerror="this.remove()"><span class="gt"><em><i class="fa-solid fa-star" aria-hidden="true"></i>'+tx('gameOfDay')+'</em><b>'+esc(g.title)+'</b></span><span class="gp"><i class="fa-solid fa-play" aria-hidden="true"></i></span>';
  var n=new Date(),next=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)-n.getTime()+1000;clearTimeout(renderGotd.t);renderGotd.t=setTimeout(renderGotd,Math.min(next,2147e6))}
 renderGotd();
+document.addEventListener('gg:languagechange',function(){fillRing();renderGotd()});
 function placeCards(){
  for(var i=0;i<N;i++){
   var a=((i*STEP+phase)%360+540)%360-180,el=cards[i];

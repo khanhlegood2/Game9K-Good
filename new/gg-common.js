@@ -3,6 +3,8 @@
 (function(){
 'use strict';
 var S=document.currentScript,BASE=S.src.replace(/[^\/]*$/,'');
+/* Keep the language switch available across the static catalogue pages too. */
+if(!document.getElementById('ggLanguage')&&!window.GG_I18N){var LS=document.createElement('script');LS.src=BASE+'gg-i18n.js';document.head.appendChild(LS)}
 var TW={"red-600":"#dc2626","red-700":"#b91c1c","red-900":"#7f1d1d","indigo-600":"#4f46e5","indigo-950":"#1e1b4b","slate-900":"#0f172a","amber-600":"#d97706","amber-700":"#b45309","amber-800":"#92400e","amber-900":"#78350f","stone-700":"#44403c","stone-900":"#1c1917","stone-950":"#0c0a09","yellow-500":"#eab308","yellow-600":"#ca8a04","orange-600":"#ea580c","orange-950":"#431407","neutral-700":"#404040","neutral-900":"#171717","emerald-600":"#059669","emerald-700":"#047857","emerald-950":"#022c22","gray-900":"#111827","blue-600":"#2563eb","blue-700":"#1d4ed8","blue-950":"#172554","cyan-600":"#0891b2","cyan-950":"#083344","teal-600":"#0d9488","teal-950":"#042f2e","green-600":"#16a34a","violet-600":"#7c3aed","purple-950":"#3b0764","pink-600":"#db2777","rose-950":"#4c0519","zinc-900":"#18181b","black":"#000000","fuchsia-600":"#c026d3","sky-600":"#0284c7"};
 var GAMES=window.GG_GAMES||[],BY={};
 GAMES.forEach(function(g){var m=/from-(\S+)/.exec(g.color),n=/to-(\S+)/.exec(g.color);g.c1=TW[m&&m[1]]||'#1e293b';g.c2=TW[n&&n[1]]||'#05070c';g.cover=BASE+'covers/'+g.id+'.webp';g.off=g.status==='offline';BY[g.id]=g});
